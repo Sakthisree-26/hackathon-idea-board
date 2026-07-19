@@ -27,8 +27,7 @@ hackathon-idea-board/
 
 ---
 
-## Step 0 — Test locally first (do this before the session, not live)
-
+## Step 0 — Test locally first 
 ```bash
 # Backend
 cd backend
@@ -47,7 +46,7 @@ Confirm the form submits and the list updates before you touch any deploy platfo
 
 ---
 
-## THE LIVE DEMO — full run, start to finish
+##  DEMO — full run, start to finish
 
 ### Step 1 — Database (Supabase) — ~2 min
 
@@ -67,7 +66,7 @@ gh repo create hackathon-idea-board --public --source=. --push
 # git push -u origin main
 ```
 
-### Step 3 — Backend (Render) — ~3 min
+### Step 3 — Backend (Render)
 
 1. render.com → New → Web Service → connect your GitHub repo.
 2. **Root Directory:** `backend`
@@ -77,7 +76,7 @@ gh repo create hackathon-idea-board --public --source=. --push
 6. Deploy. Render gives you a live URL like `https://idea-board-backend.onrender.com`.
 7. Sanity check: open that URL in a browser — you should see "Idea Board API is running." Then open `/ideas` — should return `[]`.
 
-### Step 4 — Frontend (Vercel) — ~2 min
+### Step 4 — Frontend (Vercel)
 
 1. vercel.com → Add New Project → import the same GitHub repo.
 2. **Root Directory:** `frontend`
@@ -85,21 +84,5 @@ gh repo create hackathon-idea-board --public --source=. --push
 4. Add environment variable `VITE_API_URL` = your Render URL from Step 3 (no trailing slash).
 5. Deploy. Vercel gives you a live URL like `https://hackathon-idea-board.vercel.app`.
 
-### Step 5 — Show it live
 
-- Open the Vercel URL on your phone and a laptop side by side.
-- Submit an idea on one device, refresh the other — it's the same database, live on the internet.
-- Optional flourish: change one word in `App.jsx` (e.g. the header text), `git push`, and show Vercel auto-rebuilding in ~30 seconds — ties directly into the CI/CD slide.
 
----
-
-## To delete everything and redo it live again
-
-Run through this teardown right before your talk (or between rehearsals) so the demo is fresh each time:
-
-1. **Vercel:** Project → Settings → scroll to bottom → **Delete Project**.
-2. **Render:** Service → Settings → scroll to bottom → **Delete Web Service**.
-3. **Supabase:** Project Settings → General → scroll to bottom → **Delete Project** (or just run `drop table ideas;` in the SQL editor and re-run `schema.sql` if you want to keep the same project and only reset data).
-4. Keep the GitHub repo as-is — you don't need to delete that, since Steps 3–4 above just reconnect to it in seconds.
-
-Rehearse the redeploy once beforehand so you know the exact click-path and roughly how long each step takes (Supabase ~2 min, Render ~3 min, Vercel ~2 min — about 7–8 minutes total, or faster once you're not narrating).
